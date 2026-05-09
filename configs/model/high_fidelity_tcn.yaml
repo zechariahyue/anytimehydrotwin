@@ -1,0 +1,8 @@
+input_channels: 13
+hidden_channels: 64
+kernel_size: 5
+dropout: 0.1
+learning_rate: 0.0005
+batch_size: 256
+epochs: 15
+physics_alpha: 0.1

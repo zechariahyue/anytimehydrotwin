@@ -1,0 +1,20 @@
+dataset_path: d:/Water_research/dataset/usgs_expansion
+lookback: 96
+target_column: '63680'
+station_files:
+  - 11455095_Sacramento_R_DW_Ship_Channel_nr_Freeport_CA.csv
+  - 11455136_Sacramento_R_DW_Ship_Channel_nr_Clarksburg_CA.csv
+  - 11455385_Cache_Slough_ab_Ryer_Island_nr_Rio_Vista_CA.csv
+feature_columns:
+  - '63680'
+  - '00010'
+  - '00095'
+  - '00300'
+  - '00400'
+  - hour_sin
+  - hour_cos
+  - doy_sin
+  - doy_cos
+  - station_0
+  - station_1
+  - station_2

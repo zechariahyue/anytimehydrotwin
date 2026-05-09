@@ -1,0 +1,15 @@
+dataset_path: d:/dataset/delaware
+station_files:
+  - 01463500_Delaware_R_at_Trenton_NJ.csv
+feature_columns:
+  - "00010"
+  - "00095"
+  - "00300"
+  - "00400"
+  - station_0
+  - hour_sin
+  - hour_cos
+  - doy_sin
+  - doy_cos
+target_column: "00400"
+lookback: 32

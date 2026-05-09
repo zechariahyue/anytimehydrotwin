@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: "AnytimeHydroTwin: A Bounded Operating-Envelope of Deployment-Valid Causal Routing for Short-Horizon Water-Quality Nowcasting"
+message: "If you use this software, please cite both the software and the accompanying paper."
+type: software
+authors:
+  - family-names: Zhu
+    given-names: Yue
+    affiliation: "College of Computing, Georgia Institute of Technology"
+    email: zechzhuyuer@gmail.com
+  - family-names: Liu
+    given-names: Qingyang
+    affiliation: "Khoury College of Computer Sciences, Northeastern University"
+    email: lisaliu9194@gmail.com
+date-released: 2026-05-08
+license: MIT
+repository-code: "https://github.com/REPLACE_ME/anytimehydrotwin"
+keywords:
+  - "hydrologic digital twins"
+  - "deployment-valid causal routing"
+  - "adaptive computation"
+  - "water-quality nowcasting"
+  - "tidal-estuarine sensors"
+preferred-citation:
+  type: article
+  title: "AnytimeHydroTwin: A Bounded Operating-Envelope of Deployment-Valid Causal Routing for Short-Horizon Water-Quality Nowcasting"
+  authors:
+    - family-names: Zhu
+      given-names: Yue
+    - family-names: Liu
+      given-names: Qingyang
+  journal: "Journal of Hydrology (Special Issue: AI-driven digital twins for hydrological systems)"
+  year: 2026
+  notes: "Manuscript under review; replace with DOI on acceptance."

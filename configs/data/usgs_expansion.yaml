@@ -1,0 +1,25 @@
+dataset_path: d:/Water_research/dataset/usgs_expansion
+lookback: 96
+target_column: '00400'
+station_files:
+  - 11447650_Sacramento_River_at_Freeport_CA_extended.csv
+  - 11455095_Sacramento_R_DW_Ship_Channel_nr_Freeport_CA.csv
+  - 11455136_Sacramento_R_DW_Ship_Channel_nr_Clarksburg_CA.csv
+  - 11455385_Cache_Slough_ab_Ryer_Island_nr_Rio_Vista_CA.csv
+feature_columns:
+  - '00400'
+  - '00010'
+  - '00095'
+  - '00300'
+  - hour_sin
+  - hour_cos
+  - doy_sin
+  - doy_cos
+  - tide_m2_sin
+  - tide_m2_cos
+  - tide_k1_sin
+  - tide_k1_cos
+  - station_0
+  - station_1
+  - station_2
+  - station_3
