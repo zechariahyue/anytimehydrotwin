@@ -2,10 +2,27 @@
 
 Reference implementation and reproduction scripts for:
 
-> **AnytimeHydroTwin: A Bounded Operating-Envelope of Deployment-Valid Causal Routing for Short-Horizon Water-Quality Nowcasting**
-> Yue Zhu (Georgia Tech) and Qingyang Liu (Northeastern). Submitted to *Journal of Hydrology* SI "AI-driven digital twins for hydrological systems," 2026.
+> **AnytimeHydroTwin: A Deployment-Valid Inference-Orchestration Layer for AI-Driven Hydrological Digital Twins**
+> Yue Zhu (Georgia Tech) and Qingyang Liu (Northeastern). *Journal of Hydrology* SI "AI-driven digital twins for hydrological systems," HYDROL81933, 2026.
 
 This repo contains the experiment code, configs, a small data sample, and the audited per-seed output JSONs that underlie the paper's headline numbers. It does **not** contain the full USGS NWIS dataset (publicly downloadable; see "Data" below) or the manuscript itself.
+
+## Revision artifacts (HYDROL81933, major-revision round)
+
+Scripts and committed artifacts added for the revision, keyed to the reviewer comment each addresses:
+
+| Reviewer point | Script | Artifact |
+|---|---|---|
+| R1.2 end-to-end compute accounting | `scripts/run_compute_accounting.py` | `outputs/experiments/compute_accounting/compute_accounting.json` |
+| R1.3 Transformer HF backbone (nested split, 5 seeds x 2 regimes) | `scripts/run_router_diagnostics_backbone_nested.py`, `src/anytimehydrotwin/models/transformer_hf.py` | `outputs/experiments/backbone_robustness_summary.json`, `outputs/experiments/router_diagnostics_nested_transformer_*/` |
+| R2.5 Freeport truncation sensitivity | `scripts/run_freeport_truncation_sensitivity.py` | `outputs/experiments/freeport_truncation/freeport_truncation.json` |
+| R2.4 Clarksburg gage-height check | (NWIS site-catalog query) | `outputs/experiments/nwis_inventory/` (JSON + raw `.rdb`) |
+| R2.8 NWIS pull reproducibility (all systems) | `scripts/pull_nwis_all.py` | (verified: re-pull reproduces the committed CSVs exactly) |
+| Predictability map (Table 6) | `scripts/analyze_predictability_map.py` | `outputs/experiments/predictability_map/predictability_map.json` |
+| Window-contiguity disclosure | `scripts/analyze_window_contiguity.py` | `outputs/experiments/window_contiguity/window_contiguity.json` |
+| CAMELS 53-basin subset (R2.8b) | `scripts/run_camels_expanded.py` | `outputs/experiments/camels_expanded/camels_53_basin_manifest.json` |
+
+The per-seed `.npz` prediction arrays for the nested-split LSTM and Transformer runs are committed alongside their `diagnostics_summary.json` under `outputs/experiments/router_diagnostics_nested_*` and `router_diagnostics_lstm_nested*`.
 
 ## What is AnytimeHydroTwin?
 

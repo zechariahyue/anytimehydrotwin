@@ -1,0 +1,128 @@
+{
+  "purpose": "R1.2 end-to-end compute accounting (JoH HYDROL81933)",
+  "device": "NVIDIA GeForce RTX 5090",
+  "torch": "2.9.0+cu128",
+  "note": "e2e_us = feat_us + gate_us(placement) + p*hf_us + (1-p)*lf_us; HF-only baseline pays neither gate nor causal-feature cost. Single-step (batch-1) eager-mode inference.",
+  "components_us": {
+    "gate_forward": {
+      "gpu": 127.52704999999764,
+      "cpu": 23.303150000003825
+    },
+    "causal_feature_construction_incremental": 12.23066000000017,
+    "lf_emit": 0.06641500000057476
+  },
+  "regimes": {
+    "sacramento_turbidity": {
+      "label": "Sacramento turbidity (15-min)",
+      "lookback": 96,
+      "n_features": 12,
+      "hf_forward_us": {
+        "lstm": {
+          "gpu": 211.19233333327733,
+          "cpu": 1149.610333333347
+        },
+        "tcn": {
+          "gpu": 200.1663333334136,
+          "cpu": 126.15333333333939
+        }
+      },
+      "operating_points": {
+        "nested": {
+          "description": "leakage-clean nested split (headline)",
+          "source_artifact": "router_diagnostics_lstm_nested/diagnostics_summary.json",
+          "n_seeds": 5,
+          "hf_invocation_rate": 0.031496737824934964,
+          "hf_invocation_rate_sd": 0.024765244758040872,
+          "hf_forward_us_lstm_gpu": 211.19233333327733,
+          "placements": {
+            "gate_on_gpu": {
+              "gate_us": 127.52704999999764,
+              "end_to_end_us_per_step": 146.47390269779024,
+              "hf_only_us_per_step": 211.19233333327733,
+              "realised_wallclock_saving": 0.30644308727512637,
+              "breakeven_hf_rate": 0.3380362245274847,
+              "is_wallclock_positive": true
+            },
+            "gate_on_cpu": {
+              "gate_us": 23.303150000003825,
+              "end_to_end_us_per_step": 42.25000269779642,
+              "hf_only_us_per_step": 211.19233333327733,
+              "realised_wallclock_saving": 0.7999453766575761,
+              "breakeven_hf_rate": 0.8316937575427786,
+              "is_wallclock_positive": true
+            }
+          }
+        },
+        "in_sample": {
+          "description": "in-sample deployment configuration",
+          "source_artifact": "router_diagnostics_lstm/diagnostics_summary.json",
+          "n_seeds": 5,
+          "hf_invocation_rate": 0.013966092692848563,
+          "hf_invocation_rate_sd": 0.012894427443500462,
+          "hf_forward_us_lstm_gpu": 211.19233333327733,
+          "placements": {
+            "gate_on_gpu": {
+              "gate_us": 127.52704999999764,
+              "end_to_end_us_per_step": 142.77272914530369,
+              "hf_only_us_per_step": 211.19233333327733,
+              "realised_wallclock_saving": 0.3239682194334317,
+              "breakeven_hf_rate": 0.3380362245274847,
+              "is_wallclock_positive": true
+            },
+            "gate_on_cpu": {
+              "gate_us": 23.303150000003825,
+              "end_to_end_us_per_step": 38.548829145309895,
+              "hf_only_us_per_step": 211.19233333327733,
+              "realised_wallclock_saving": 0.8174705088158813,
+              "breakeven_hf_rate": 0.8316937575427786,
+              "is_wallclock_positive": true
+            }
+          }
+        }
+      }
+    },
+    "trenton_ph_1h": {
+      "label": "Delaware Trenton pH (1-h)",
+      "lookback": 32,
+      "n_features": 9,
+      "hf_forward_us": {
+        "lstm": {
+          "gpu": 191.724000000022,
+          "cpu": 406.2439999999394
+        },
+        "tcn": {
+          "gpu": 193.06166666675986,
+          "cpu": 91.61166666672216
+        }
+      },
+      "operating_points": {
+        "nested": {
+          "description": "leakage-clean nested split",
+          "source_artifact": "router_diagnostics_lstm_nested_trenton/diagnostics_summary.json",
+          "n_seeds": 5,
+          "hf_invocation_rate": 0.7752885408079143,
+          "hf_invocation_rate_sd": 0.015555146647434466,
+          "hf_forward_us_lstm_gpu": 191.724000000022,
+          "placements": {
+            "gate_on_gpu": {
+              "gate_us": 127.52704999999764,
+              "end_to_end_us_per_step": 288.41405440943373,
+              "hf_only_us_per_step": 191.724000000022,
+              "realised_wallclock_saving": -0.504318991933199,
+              "breakeven_hf_rate": 0.27079478748528424,
+              "is_wallclock_positive": false
+            },
+            "gate_on_cpu": {
+              "gate_us": 23.303150000003825,
+              "end_to_end_us_per_step": 184.19015440943997,
+              "hf_only_us_per_step": 191.724000000022,
+              "realised_wallclock_saving": 0.03929526606257516,
+              "breakeven_hf_rate": 0.8145974238379345,
+              "is_wallclock_positive": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

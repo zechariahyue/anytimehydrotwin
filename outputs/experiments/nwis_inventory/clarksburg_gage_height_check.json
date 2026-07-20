@@ -1,0 +1,75 @@
+{
+  "purpose": "Reviewer 2 comment R2.4 (JoH HYDROL81933): does any gage-height record exist at Clarksburg for a DIRECT validation of the tide-stage proxy?",
+  "source": "USGS NWIS site-series catalog (waterservices.usgs.gov/nwis/site/?seriesCatalogOutput=true)",
+  "retrieved_utc": "2026-07-11T08:36:46Z",
+  "study_period": "2019-01-01 .. 2025-10-01",
+  "finding": "Clarksburg (11455136) has NO continuous (uv) gage-height series at any time. Its only 00065 record is a single discrete field measurement (data_type=qw, count=1) on 2018-07-11, which predates the study period. A direct validation of the tide-stage proxy at Clarksburg is therefore not possible from NWIS. Both the proxy source (11455095) and the coherence partner (11455385) do carry continuous uv 00065 series, which is what makes the indirect coherence bound the strongest available check.",
+  "sites": {
+    "11455136": {
+      "description": "Sacramento R DWSC nr Clarksburg (tide-stage proxy TARGET)",
+      "gage_height_00065_series": [
+        {
+          "data_type_cd": "qw",
+          "begin_date": "2018-07-11",
+          "end_date": "2018-07-11",
+          "count_nu": "1"
+        }
+      ],
+      "has_continuous_uv_00065": false
+    },
+    "11455095": {
+      "description": "Sacramento R DWSC nr Freeport (proxy SOURCE)",
+      "gage_height_00065_series": [
+        {
+          "data_type_cd": "qw",
+          "begin_date": "2018-07-11",
+          "end_date": "2018-07-11",
+          "count_nu": "1"
+        },
+        {
+          "data_type_cd": "uv",
+          "begin_date": "2018-08-09",
+          "end_date": "2025-09-30",
+          "count_nu": "2609"
+        }
+      ],
+      "has_continuous_uv_00065": true
+    },
+    "11455385": {
+      "description": "Cache Slough ab Ryer Island Ferry (coherence-bound partner)",
+      "gage_height_00065_series": [
+        {
+          "data_type_cd": "uv",
+          "begin_date": "2018-06-01",
+          "end_date": "2025-09-30",
+          "count_nu": "2678"
+        }
+      ],
+      "has_continuous_uv_00065": true
+    },
+    "11447650": {
+      "description": "Sacramento R at Freeport (mainstem)",
+      "gage_height_00065_series": [
+        {
+          "data_type_cd": "qw",
+          "begin_date": "2011-08-12",
+          "end_date": "2021-12-07",
+          "count_nu": "125"
+        },
+        {
+          "data_type_cd": "qw",
+          "begin_date": "1983-09-21",
+          "end_date": "2023-01-31",
+          "count_nu": "3008"
+        },
+        {
+          "data_type_cd": "uv",
+          "begin_date": "2007-10-01",
+          "end_date": "2026-07-11",
+          "count_nu": "6858"
+        }
+      ],
+      "has_continuous_uv_00065": true
+    }
+  }
+}

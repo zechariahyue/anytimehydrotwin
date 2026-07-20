@@ -1,0 +1,77 @@
+{
+  "purpose": "R2.5 Freeport date-range truncation sensitivity (JoH HYDROL81933)",
+  "method": "Re-score committed multi-station test predictions. No retraining. Metrics are per-station and never pooled, so the only live question is whether Freeport's OWN score is distorted by its 6-month extension.",
+  "common_end": "2025-10-01 06:45:00+00:00",
+  "per_station_as_published": {
+    "11447650_Sacramento_River_at_Freeport_CA_extended.csv": {
+      "n": 40700,
+      "nse": 0.8521940502705864,
+      "kge": 0.8816587113097266,
+      "rmse": 0.04803844307777577,
+      "mae": 0.04290561215473582,
+      "start": "2025-01-25 15:15:00+00:00",
+      "end": "2026-03-30 04:00:00+00:00"
+    },
+    "11455095_Sacramento_R_DW_Ship_Channel_nr_Freeport_CA.csv": {
+      "n": 87875,
+      "nse": 0.9261867981960361,
+      "kge": 0.9292496517252227,
+      "rmse": 0.03634825290128234,
+      "mae": 0.01958938944343358,
+      "start": "2023-03-29 08:00:00+00:00",
+      "end": "2025-10-01 06:45:00+00:00"
+    },
+    "11455136_Sacramento_R_DW_Ship_Channel_nr_Clarksburg_CA.csv": {
+      "n": 23600,
+      "nse": 0.9418126157640013,
+      "kge": 0.9608721865909222,
+      "rmse": 0.03248715139861099,
+      "mae": 0.01805058493142453,
+      "start": "2025-01-27 08:00:00+00:00",
+      "end": "2025-10-01 06:45:00+00:00"
+    },
+    "11455385_Cache_Slough_ab_Ryer_Island_nr_Rio_Vista_CA.csv": {
+      "n": 48191,
+      "nse": 0.9107756346901527,
+      "kge": 0.8860914056910645,
+      "rmse": 0.052460025496330935,
+      "mae": 0.04048119887594083,
+      "start": "2024-05-15 16:45:00+00:00",
+      "end": "2025-10-01 06:45:00+00:00"
+    }
+  },
+  "freeport_windows": {
+    "full_as_published": {
+      "n": 40700,
+      "nse": 0.8521940502705864,
+      "kge": 0.8816587113097266,
+      "rmse": 0.04803844307777577,
+      "mae": 0.04290561215473582,
+      "start": "2025-01-25 15:15:00+00:00",
+      "end": "2026-03-30 04:00:00+00:00"
+    },
+    "truncated_to_common_end": {
+      "n": 23569,
+      "nse": 0.8556015739153623,
+      "kge": 0.8775403040746853,
+      "rmse": 0.04498670230224063,
+      "mae": 0.03985560188168493,
+      "start": "2025-01-25 15:15:00+00:00",
+      "end": "2025-10-01 06:45:00+00:00"
+    },
+    "extension_only": {
+      "n": 17131,
+      "nse": 0.8212048972587106,
+      "kge": 0.8855238000337078,
+      "rmse": 0.05194486317267632,
+      "mae": 0.047101846590877114,
+      "start": "2025-10-01 07:00:00+00:00",
+      "end": "2026-03-30 04:00:00+00:00"
+    }
+  },
+  "delta_truncated_minus_full": {
+    "nse": 0.0034075236447759227,
+    "kge": -0.00411840723504131
+  },
+  "extension_share_of_freeport_test": 0.4209090909090909
+}

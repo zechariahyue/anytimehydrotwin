@@ -1,0 +1,153 @@
+{
+  "purpose": "Physical explanation of the operating envelope: which water-quality variables carry non-persistent dynamical information at nowcast cadence.",
+  "definitions": {
+    "lag1_autocorr": "Pearson corr(y_t, y_{t-1}) in row order on the dropna'd series -- exactly the information the lag-1 baseline exploits.",
+    "cv": "sd/|mean| of the target series (dynamic range available to predict)."
+  },
+  "regimes": [
+    {
+      "system": "Sacramento Delta",
+      "cadence": "15-min",
+      "target": "ph",
+      "lag1_autocorr": 0.9778601152856438,
+      "cv": 0.022638132462015487,
+      "n": 606042,
+      "n_stations": 3,
+      "dnse_hf_lag1_tcn": -0.0036703078755028207,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.02213988471435624,
+      "hf_earns_keep": false
+    },
+    {
+      "system": "Sacramento Delta",
+      "cadence": "15-min",
+      "target": "dissolved_oxygen",
+      "lag1_autocorr": 0.9934845337845887,
+      "cv": 0.12134127636350063,
+      "n": 607137,
+      "n_stations": 3,
+      "dnse_hf_lag1_tcn": -0.003531901940365123,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.006515466215411325,
+      "hf_earns_keep": false
+    },
+    {
+      "system": "Sacramento Delta",
+      "cadence": "15-min",
+      "target": "turbidity",
+      "lag1_autocorr": 0.8188825759483643,
+      "cv": 1.0303503916943286,
+      "n": 561195,
+      "n_stations": 3,
+      "dnse_hf_lag1_tcn": 0.14383657741408573,
+      "dnse_hf_lag1_lstm": 0.1582,
+      "decorrelation_1_minus_ac": 0.18111742405163567,
+      "hf_earns_keep": true
+    },
+    {
+      "system": "Delaware (Trenton)",
+      "cadence": "1-h",
+      "target": "ph",
+      "lag1_autocorr": 0.9800707018641261,
+      "cv": 0.05464828151125689,
+      "n": 58302,
+      "n_stations": 1,
+      "dnse_hf_lag1_tcn": 0.006328895505492094,
+      "dnse_hf_lag1_lstm": 0.0139,
+      "decorrelation_1_minus_ac": 0.019929298135873852,
+      "hf_earns_keep": true
+    },
+    {
+      "system": "Delaware (Trenton)",
+      "cadence": "1-h",
+      "target": "dissolved_oxygen",
+      "lag1_autocorr": 0.9979198589277463,
+      "cv": 0.20506612769818228,
+      "n": 58428,
+      "n_stations": 1,
+      "dnse_hf_lag1_tcn": -0.00391492349829814,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.0020801410722537383,
+      "hf_earns_keep": false
+    },
+    {
+      "system": "Delaware (Trenton)",
+      "cadence": "1-h",
+      "target": "turbidity",
+      "lag1_autocorr": 0.9499851321102754,
+      "cv": 2.262895705440714,
+      "n": 57633,
+      "n_stations": 1,
+      "dnse_hf_lag1_tcn": -0.003053907253834365,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.050014867889724646,
+      "hf_earns_keep": false
+    },
+    {
+      "system": "Delaware (Chester+Reedy)",
+      "cadence": "15-min",
+      "target": "ph",
+      "lag1_autocorr": 0.9845657870446225,
+      "cv": 0.026028513733768348,
+      "n": 433268,
+      "n_stations": 2,
+      "dnse_hf_lag1_tcn": -0.0035035344481836317,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.015434212955377502,
+      "hf_earns_keep": false
+    },
+    {
+      "system": "Delaware (Chester+Reedy)",
+      "cadence": "15-min",
+      "target": "dissolved_oxygen",
+      "lag1_autocorr": 0.9989966569104503,
+      "cv": 0.2827242923681811,
+      "n": 436369,
+      "n_stations": 2,
+      "dnse_hf_lag1_tcn": -0.004315961679561053,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.0010033430895497464,
+      "hf_earns_keep": false
+    },
+    {
+      "system": "Pamunkey (Hanover)",
+      "cadence": "15-min",
+      "target": "ph",
+      "lag1_autocorr": 0.9916288562312225,
+      "cv": 0.042481508347864176,
+      "n": 236332,
+      "n_stations": 1,
+      "dnse_hf_lag1_tcn": -0.0010169169936867783,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.008371143768777456,
+      "hf_earns_keep": false
+    },
+    {
+      "system": "Pamunkey (Hanover)",
+      "cadence": "15-min",
+      "target": "dissolved_oxygen",
+      "lag1_autocorr": 0.9998406957485031,
+      "cv": 0.23339873540458797,
+      "n": 243818,
+      "n_stations": 1,
+      "dnse_hf_lag1_tcn": -0.004514734983305013,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.00015930425149690564,
+      "hf_earns_keep": false
+    },
+    {
+      "system": "Pamunkey (Hanover)",
+      "cadence": "15-min",
+      "target": "turbidity",
+      "lag1_autocorr": 0.9863900714190017,
+      "cv": 1.4084976690962934,
+      "n": 235152,
+      "n_stations": 1,
+      "dnse_hf_lag1_tcn": -0.00406003818137457,
+      "dnse_hf_lag1_lstm": null,
+      "decorrelation_1_minus_ac": 0.013609928580998298,
+      "hf_earns_keep": false
+    }
+  ],
+  "finding": "HF beats persistence only where the target is genuinely decorrelated at the nowcast cadence. Sacramento Delta 15-min turbidity (lag-1 AC = 0.819) is the only such signal and the only substantive routing regime. Every regime with AC >= 0.95 yields dNSE <= +0.014. Variability is NOT the discriminant: Trenton 1-h turbidity has the highest CV in the study (2.26) and Pamunkey turbidity the second (1.41), yet both are persistence-dominated because their step-to-step autocorrelation remains >= 0.95."
+}

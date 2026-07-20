@@ -1,0 +1,140 @@
+{
+  "purpose": "Finding F6: quantify row-index windowing across data gaps (Sacramento turbidity).",
+  "verified_non_issues": [
+    "Sequences are built per station; windows never bridge two stations.",
+    "Splits are assigned per station before sequence building; a test window contains only test rows. No train/test leakage.",
+    "Window still ends strictly before the prediction target; causality holds."
+  ],
+  "lookback": 96,
+  "nominal_window_span_hours": 23.75,
+  "per_station": {
+    "11455095_Sacramento_R_DW_Ship_Channel_nr_Freeport_CA.csv": {
+      "median_cadence_s": 900.0,
+      "n_windows": 87781,
+      "n_contiguous": 76920,
+      "pct_contiguous": 87.62716305350816
+    },
+    "11455136_Sacramento_R_DW_Ship_Channel_nr_Clarksburg_CA.csv": {
+      "median_cadence_s": 900.0,
+      "n_windows": 28617,
+      "n_contiguous": 24788,
+      "pct_contiguous": 86.61984135304189
+    },
+    "11455385_Cache_Slough_ab_Ryer_Island_nr_Rio_Vista_CA.csv": {
+      "median_cadence_s": 900.0,
+      "n_windows": 49301,
+      "n_contiguous": 44638,
+      "pct_contiguous": 90.54177400052737
+    }
+  },
+  "gap_summary": {
+    "n_windows_total": 165699,
+    "n_windows_with_a_gap": 19353,
+    "pct_windows_contiguous": 88.32038817373672,
+    "gap_hours_median": 0.5,
+    "gap_hours_p90": 1.75,
+    "gap_hours_max": 66.75
+  },
+  "rescoring_nested_lstm": [
+    {
+      "seed": 42,
+      "subset": "all_windows",
+      "n": 165687,
+      "router_nse": 0.6687276929889718,
+      "router_kge": 0.7393866652389607,
+      "hf_only_nse": 0.6666752320091504,
+      "hf_only_kge": 0.7209841593481294,
+      "hf_usage": 0.06199037945040951
+    },
+    {
+      "seed": 42,
+      "subset": "contiguous_only",
+      "n": 146334,
+      "router_nse": 0.663026956950318,
+      "router_kge": 0.7330981302839426,
+      "hf_only_nse": 0.6611426553673994,
+      "hf_only_kge": 0.7148152420448617,
+      "hf_usage": 0.06101794524854101
+    },
+    {
+      "seed": 123,
+      "subset": "all_windows",
+      "n": 165687,
+      "router_nse": 0.6658350680313896,
+      "router_kge": 0.7497217142778316,
+      "hf_only_nse": 0.6643402273208311,
+      "hf_only_kge": 0.7180193057392212,
+      "hf_usage": 0.006409676075974579
+    },
+    {
+      "seed": 123,
+      "subset": "contiguous_only",
+      "n": 146334,
+      "router_nse": 0.6603906189179621,
+      "router_kge": 0.742881120460359,
+      "hf_only_nse": 0.6591746395346543,
+      "hf_only_kge": 0.711203684549192,
+      "hf_usage": 0.006211816802656936
+    },
+    {
+      "seed": 456,
+      "subset": "all_windows",
+      "n": 165687,
+      "router_nse": 0.6687554776951413,
+      "router_kge": 0.7520234313851049,
+      "hf_only_nse": 0.6695348706228283,
+      "hf_only_kge": 0.7425446538958442,
+      "hf_usage": 0.009783507456831254
+    },
+    {
+      "seed": 456,
+      "subset": "contiguous_only",
+      "n": 146334,
+      "router_nse": 0.6629062137348845,
+      "router_kge": 0.7455812479220456,
+      "hf_only_nse": 0.6639690578858988,
+      "hf_only_kge": 0.735869871106253,
+      "hf_usage": 0.009478316727486434
+    },
+    {
+      "seed": 789,
+      "subset": "all_windows",
+      "n": 165687,
+      "router_nse": 0.6674711321593587,
+      "router_kge": 0.7526571356788829,
+      "hf_only_nse": 0.6679611121178783,
+      "hf_only_kge": 0.7269283681099724,
+      "hf_usage": 0.018402167943169952
+    },
+    {
+      "seed": 789,
+      "subset": "contiguous_only",
+      "n": 146334,
+      "router_nse": 0.661997934266571,
+      "router_kge": 0.7464349627757426,
+      "hf_only_nse": 0.6626946522544659,
+      "hf_only_kge": 0.720521750376574,
+      "hf_usage": 0.017829075949540092
+    },
+    {
+      "seed": 1024,
+      "subset": "all_windows",
+      "n": 165687,
+      "router_nse": 0.6687133464174986,
+      "router_kge": 0.7425904938508601,
+      "hf_only_nse": 0.6684836249818653,
+      "hf_only_kge": 0.730283978650826,
+      "hf_usage": 0.06089795819828955
+    },
+    {
+      "seed": 1024,
+      "subset": "contiguous_only",
+      "n": 146334,
+      "router_nse": 0.6633102877517084,
+      "router_kge": 0.7361796369562544,
+      "hf_only_nse": 0.6631501054516433,
+      "hf_only_kge": 0.7237848944903117,
+      "hf_usage": 0.05980838356089494
+    }
+  ]
+}

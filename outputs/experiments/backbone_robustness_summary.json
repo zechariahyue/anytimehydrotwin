@@ -1,0 +1,71 @@
+{
+  "purpose": "R1.3 HF-backbone robustness: does the bounded operating envelope survive a stronger, attention-based HF?",
+  "protocol": "nested split (HF+gate fit on train, tau on val via delta-tolerance, test untouched), 5 seeds, delta=0.001",
+  "harness": "scripts/run_router_diagnostics_backbone_nested.py; validated by exact reproduction of the audited LSTM run (all 5 seeds, 6 d.p.)",
+  "results": {
+    "sacramento_turbidity|lstm": {
+      "router_nse": 0.6679005433677939,
+      "router_nse_sd": 0.0011424814813167754,
+      "router_kge": 0.747275888167039,
+      "router_kge_sd": 0.005323003190951776,
+      "hf_pct": 3.1496737824934966,
+      "hf_pct_sd": 2.476524475804087,
+      "hfonly_nse": 0.6673990135902256,
+      "hfonly_nse_sd": 0.001785175262254465,
+      "hfonly_kge": 0.7277520935413337,
+      "hfonly_kge_sd": 0.008560851446059,
+      "lfonly_nse": 0.5091825256345457,
+      "dnse_hf_lf": 0.15821648795567989,
+      "dkge_router_hf": 0.019523794625705304,
+      "dnse_router_hf": 0.0005015297775683436
+    },
+    "sacramento_turbidity|transformer": {
+      "router_nse": 0.6663216645223873,
+      "router_nse_sd": 0.0004927338739913851,
+      "router_kge": 0.7485674684632593,
+      "router_kge_sd": 0.005452968249876427,
+      "hf_pct": 12.748737076535877,
+      "hf_pct_sd": 12.38282712536237,
+      "hfonly_nse": 0.666506534364641,
+      "hfonly_nse_sd": 0.0009581064226898793,
+      "hfonly_kge": 0.7381440908034225,
+      "hfonly_kge_sd": 0.010810343394275786,
+      "lfonly_nse": 0.5091825256345457,
+      "dnse_hf_lf": 0.15732400873009533,
+      "dkge_router_hf": 0.010423377659836808,
+      "dnse_router_hf": -0.00018486984225374314
+    },
+    "trenton_ph_1h|lstm": {
+      "router_nse": 0.9761193881044323,
+      "router_nse_sd": 0.00032117647911097865,
+      "router_kge": 0.9633962056908817,
+      "router_kge_sd": 0.00514669821534576,
+      "hf_pct": 77.52885408079143,
+      "hf_pct_sd": 1.5555146647434466,
+      "hfonly_nse": 0.9763897597122865,
+      "hfonly_nse_sd": 0.0003508736763207606,
+      "hfonly_kge": 0.9488128622248578,
+      "hfonly_kge_sd": 0.003612009629079347,
+      "lfonly_nse": 0.9624448342806478,
+      "dnse_hf_lf": 0.013944925431638722,
+      "dkge_router_hf": 0.014583343466023857,
+      "dnse_router_hf": -0.0002703716078541474
+    },
+    "trenton_ph_1h|transformer": {
+      "router_nse": 0.9770396834026325,
+      "router_nse_sd": 0.00020747281414714705,
+      "router_kge": 0.9673538640969099,
+      "router_kge_sd": 0.0029064883262657714,
+      "hf_pct": 76.78895300906842,
+      "hf_pct_sd": 0.990518601541672,
+      "hfonly_nse": 0.9770581643671815,
+      "hfonly_nse_sd": 0.000511190414455964,
+      "hfonly_kge": 0.9501486664110176,
+      "hfonly_kge_sd": 0.0031770821897905807,
+      "lfonly_nse": 0.9624448342806478,
+      "dnse_hf_lf": 0.01461333008653376,
+      "dkge_router_hf": 0.01720519768589235,
+      "dnse_router_hf": -1.8480964549039136e-05
+    }
+  }
+}
